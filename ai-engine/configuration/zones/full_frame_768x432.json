@@ -1,0 +1,7 @@
+{
+  "_note": "One zone covering the whole 768x432 frame. For staged/simulated clips and quick tests only; real sites need zones drawn from site photos.",
+  "zones": [
+    {"zone_id": "00000000-0000-4000-8000-0000000000f1", "name": "whole-frame", "zone_type": "monitoring",
+     "polygon": [[2, 2], [766, 2], [766, 430], [2, 430]]}
+  ]
+}

@@ -1,0 +1,18 @@
+# PostgreSQL 18 + PostGIS 3.7 (NOT verified on this laptop: Docker is not installed and needs admin rights).
+# The verified local database is the portable build started by infrastructure/scripts/start_local_db.ps1.
+services:
+  db:
+    image: postgis/postgis:18-3.7
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-smartdump}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-smartdump}
+    ports: ["5432:5432"]
+    volumes: ["pgdata:/var/lib/postgresql"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-smartdump}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+volumes:
+  pgdata:

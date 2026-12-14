@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://smartdump.local/contracts/ai-events/ai_event.v1.schema.json",
+  "title": "AiEvent",
+  "description": "AI event payload v1 [PROPOSED, ADR-192]. Timestamps are ISO-8601 UTC: started_at/ended_at are frame-capture times, not processing times. 'score' is a model score, NOT a calibrated probability (INV-06).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "idempotency_key", "source_id", "source_type", "processing_run_id", "model_id",
+               "event_type", "started_at", "score", "reasoning", "evidence", "evidence_complete"],
+  "properties": {
+    "schema_version": {"type": "string", "const": "1.0"},
+    "idempotency_key": {"type": "string", "format": "uuid"},
+    "source_id": {"type": "string", "format": "uuid"},
+    "source_type": {"type": "string", "enum": ["live_camera", "recorded_video", "simulation"]},
+    "processing_run_id": {"type": "string", "format": "uuid"},
+    "model_id": {"type": "string", "format": "uuid"},
+    "event_type": {"type": "string", "enum": ["suspected_dumping", "unattended_waste", "accumulation", "removal_observed"]},
+    "started_at": {"type": "string", "format": "date-time"},
+    "ended_at": {"type": ["string", "null"], "format": "date-time"},
+    "zone_id": {"type": ["string", "null"], "format": "uuid"},
+    "score": {"type": "number", "minimum": 0, "maximum": 1},
+    "reasoning": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["rule", "detail"],
+        "properties": {"rule": {"type": "string", "minLength": 1}, "detail": {"type": "string"}}
+      }
+    },
+    "track_refs": {"type": "array", "items": {"type": "string", "format": "uuid"}},
+    "evidence": {"type": "array", "items": {"$ref": "../evidence/evidence_metadata.v1.schema.json"}},
+    "evidence_complete": {"type": "boolean"}
+  }
+}
