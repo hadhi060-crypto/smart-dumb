@@ -1,0 +1,7 @@
+{
+  "_note": "One zone covering the whole 640x360 frame (evaluation / quick tests only).",
+  "zones": [
+    {"zone_id": "00000000-0000-4000-8000-0000000000f2", "name": "whole-frame", "zone_type": "monitoring",
+     "polygon": [[2, 2], [638, 2], [638, 358], [2, 358]]}
+  ]
+}

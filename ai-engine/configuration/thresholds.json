@@ -1,0 +1,5 @@
+{
+  "_note": "STARTING thresholds, not tuned. Seconds and pixels (pixel values depend on camera resolution/placement: calibrate per camera). Override per source/zone below.",
+  "default": {},
+  "overrides": []
+}

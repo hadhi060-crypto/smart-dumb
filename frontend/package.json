@@ -1,0 +1,13 @@
+{
+  "name": "smartdump-frontend",
+  "private": true,
+  "workspaces": [
+    "shared",
+    "ai-review",
+    "corporation",
+    "public"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  }
+}

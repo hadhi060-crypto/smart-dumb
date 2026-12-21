@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://smartdump.local/contracts/evidence/evidence_metadata.v1.schema.json",
+  "title": "EvidenceMetadata",
+  "description": "Metadata for one evidence file written by the AI engine. [PROPOSED] ADR-192. captured_at is the FRAME CAPTURE time (UTC), not processing time.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kind", "path", "sha256", "bytes", "captured_at"],
+  "properties": {
+    "kind": {"type": "string", "enum": ["snapshot", "clip"]},
+    "path": {"type": "string", "minLength": 1, "pattern": "^[^/\\\\:][^:]*$", "description": "Relative path inside the restricted evidence directory; never absolute, never a URL."},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "bytes": {"type": "integer", "minimum": 1},
+    "captured_at": {"type": "string", "format": "date-time"}
+  }
+}

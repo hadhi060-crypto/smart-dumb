@@ -1,0 +1,9 @@
+# Install torch FIRST with the CUDA wheel matching the driver (driver 532.10 -> CUDA 12.1):
+#   pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cu121
+ultralytics==8.3.*
+opencv-python==4.10.*
+numpy<2.2
+requests==2.32.*
+pytest==8.3.*
+lap>=0.5.12   # required by Ultralytics ByteTrack
+imageio-ffmpeg>=0.5   # bundled ffmpeg (libx264) for browser-playable evidence clips; no system ffmpeg needed

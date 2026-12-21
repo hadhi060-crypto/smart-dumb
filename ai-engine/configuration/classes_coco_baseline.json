@@ -1,0 +1,6 @@
+{
+  "_note": "COCO has NO waste class. 'waste' below is a PROXY list of loose-object classes used ONLY to exercise the pipeline until fine-tuned waste weights exist (Phase 5). Never report these as real waste detections.",
+  "person": ["person"],
+  "vehicle": ["bicycle", "car", "motorcycle", "bus", "truck"],
+  "waste": ["bottle", "backpack", "handbag", "suitcase", "cup", "bowl"]
+}
